@@ -109,9 +109,34 @@ footer{padding:45px 15px;color:#ffb4ca}
 }
 #musicBtn:active{transform:scale(.97)}
 #musicMessage{color:#ffc0d2}
+
+/* Yeni romantik sürprizler */
+#starfield{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.star{position:absolute;width:2px;height:2px;border-radius:50%;background:#ffe6f0;box-shadow:0 0 9px #ff9fc2;animation:twinkle var(--twinkle) ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.15;transform:scale(.7)}to{opacity:.95;transform:scale(1.5)}}
+#site{z-index:2}
+.counter-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:20px}
+.counter-unit{background:#351629;border:1px solid #88405e;border-radius:15px;padding:15px 5px}
+.counter-number{display:block;font-size:clamp(22px,6vw,34px);color:#ffc0d2;font-weight:bold}
+.counter-label{font-size:12px;color:#eab3c6}
+.envelope{background:linear-gradient(145deg,#7d2449,#3a1429);border:1px solid #e88aaa;border-radius:16px;padding:28px 15px;cursor:pointer;color:#fff0f4;width:min(100%,420px);margin:12px auto;box-shadow:0 8px 28px #0006}
+.envelope .seal{font-size:48px;display:block;margin-bottom:8px}
+.hidden-letter{display:none;text-align:left;white-space:normal;line-height:1.9;background:#321827;border-radius:15px;padding:22px;margin-top:16px;border:1px solid #8c3d5c}
+.hidden-letter.open{display:block;animation:photoReveal .8s ease both}
+.big-heart{font-size:76px;display:inline-block;cursor:pointer;user-select:none;filter:drop-shadow(0 0 14px #ff5e98);transition:transform .2s}
+.big-heart:active{transform:scale(1.25)}
+#heartMessage{min-height:30px;color:#ffc0d2}
+.gift{font-size:86px;display:inline-block;cursor:pointer;filter:drop-shadow(0 0 16px #ff6b9b);transition:transform .25s}
+.gift:active{transform:scale(1.15) rotate(-5deg)}
+#giftReveal{display:none;margin-top:15px;animation:photoReveal .8s ease both}
+#giftReveal.open{display:block}
+#giftReveal img{max-width:100%;border-radius:14px}
+@media(max-width:420px){.counter-grid{gap:5px}.counter-unit{padding:12px 2px}.counter-label{font-size:10px}}
+
 </style>
 </head>
 <body>
+<div id="starfield" aria-hidden="true"></div>
 <div id="floating-hearts" aria-hidden="true">
  <span class="floating-heart" style="--left:5%;--size:22px;--duration:17s;--delay:-4s;--heart-opacity:.45">♥</span>
  <span class="floating-heart" style="--left:14%;--size:15px;--duration:21s;--delay:-13s;--heart-opacity:.38">♡</span>
@@ -157,6 +182,20 @@ footer{padding:45px 15px;color:#ffb4ca}
    ▶ Şarkımızı Dinle ❤️
   </button>
   <p id="musicMessage">Bir dokunuşla bizim şarkımız başlasın...</p>
+ </div>
+</section>
+
+<section>
+ <h2>İlk Buluşmamızdan Beri ❤️</h2>
+ <p>06 Haziran 2026 — hikâyemizin başladığı gün...</p>
+ <div class="card">
+  <div class="counter-grid" aria-live="polite">
+   <div class="counter-unit"><span class="counter-number" id="days">0</span><span class="counter-label">GÜN</span></div>
+   <div class="counter-unit"><span class="counter-number" id="hours">0</span><span class="counter-label">SAAT</span></div>
+   <div class="counter-unit"><span class="counter-number" id="minutes">0</span><span class="counter-label">DAKİKA</span></div>
+   <div class="counter-unit"><span class="counter-number" id="seconds">0</span><span class="counter-label">SANİYE</span></div>
+  </div>
+  <p class="caption">06.06.2026’dan beri biriken güzel zamanlarımız... ❤️</p>
  </div>
 </section>
 
@@ -211,14 +250,41 @@ footer{padding:45px 15px;color:#ffb4ca}
 <section>
  <h2>Sana Bir Mektubum Var 💌</h2>
  <div class="card">
-  <p>
-   Aşkım,<br><br>
-   Seninle biriktirdiğimiz güzel anılar benim için çok değerli.
-   Birlikte güldüğümüz, konuştuğumuz ve güzel zamanlar
-   geçirdiğimiz her anı saklamak istiyorum.<br><br>
-   Dilerim önümüzde bizi daha nice güzel anılar bekler.
-   İyi ki varsın. ❤️
-  </p>
+  <button class="envelope" onclick="openLetter()" aria-expanded="false" id="envelope">
+   <span class="seal">💌</span>
+   <strong>Senin için küçük bir mektup...</strong>
+   <p>Okumak için zarfa dokun ❤️</p>
+  </button>
+  <div class="hidden-letter" id="loveLetter">
+   <strong>Biricik aşkım,</strong><br><br>
+   06 Haziran 2026... İlk buluştuğumuz o gün, birlikte yazacağımız hikâyenin en güzel başlangıçlarından biri oldu.
+   Seninle biriktirdiğimiz güzel anılar benim için çok değerli. Birlikte güldüğümüz, konuştuğumuz ve güzel zamanlar geçirdiğimiz her anı saklamak istiyorum.<br><br>
+   Dilerim önümüzde bizi daha nice güzel anılar, yeni başlangıçlar ve unutulmaz günler bekler. İyi ki yollarımız kesişmiş. İyi ki varsın. ❤️
+   <br><br><span style="display:block;text-align:right">Seni çok seven... ❤️</span>
+  </div>
+ </div>
+</section>
+
+<section>
+ <h2>Kalbime Dokun ❤️</h2>
+ <div class="card">
+  <div class="big-heart" role="button" tabindex="0" onclick="touchHeart()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();touchHeart()}">❤️</div>
+  <p>Kalbe dokun, sana küçük bir mesajım var...</p>
+  <p id="heartMessage">Her dokunuşunda sana olan sevgimi hatırla. 💗</p>
+ </div>
+</section>
+
+<section>
+ <h2>Sana Bir Sürprizim Var 🎁</h2>
+ <div class="card">
+  <div class="gift" role="button" tabindex="0" onclick="openGift()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openGift()}">🎁</div>
+  <p>Kutuyu açmak için dokun aşkım...</p>
+  <div id="giftReveal">
+   <div style="font-size:42px">💖✨💖</div>
+   <h2>En güzel hediyem sensin!</h2>
+   <p>06.06.2026’dan başlayan hikâyemizde daha nice güzel günlere... Seni seviyorum. ❤️</p>
+   <img src="ani-1.jpg" alt="Bizim güzel anımız">
+  </div>
  </div>
 </section>
 
@@ -229,6 +295,49 @@ footer{padding:45px 15px;color:#ffb4ca}
 </main>
 
 <script>
+
+function updateCounter(){
+ const start=new Date(2026,5,6,0,0,0);
+ const diff=Math.max(0,Date.now()-start.getTime());
+ const totalSeconds=Math.floor(diff/1000);
+ document.getElementById("days").textContent=Math.floor(totalSeconds/86400);
+ document.getElementById("hours").textContent=Math.floor((totalSeconds%86400)/3600);
+ document.getElementById("minutes").textContent=Math.floor((totalSeconds%3600)/60);
+ document.getElementById("seconds").textContent=totalSeconds%60;
+}
+function openLetter(){
+ const letter=document.getElementById("loveLetter");
+ letter.classList.toggle("open");
+ document.getElementById("envelope").setAttribute("aria-expanded",letter.classList.contains("open")?"true":"false");
+}
+const heartMessages=[
+ "Seninle geçen her saniye benim için çok kıymetli. ❤️",
+ "İlk buluşmamız 06.06.2026, güzel hikâyemizin başlangıcı. 💗",
+ "Gülüşün, en sevdiğim manzara. 🌹",
+ "İyi ki seni tanımışım, iyi ki varsın. 💞",
+ "Kalbimdeki en güzel yer hep senin. ❤️"
+];
+let heartMessageIndex=0;
+function touchHeart(){
+ document.getElementById("heartMessage").textContent=heartMessages[heartMessageIndex%heartMessages.length];
+ heartMessageIndex++;
+}
+function openGift(){
+ document.getElementById("giftReveal").classList.toggle("open");
+}
+function createStars(){
+ const field=document.getElementById("starfield");
+ for(let i=0;i<48;i++){
+  const star=document.createElement("span");
+  star.className="star";
+  star.style.left=(Math.random()*100)+"%";
+  star.style.top=(Math.random()*100)+"%";
+  star.style.setProperty("--twinkle",(2+Math.random()*4)+"s");
+  star.style.animationDelay=(-Math.random()*5)+"s";
+  field.appendChild(star);
+ }
+}
+
 function checkPassword(){
  const password=document.getElementById("password").value;
  if(password==="06062026"){
@@ -274,6 +383,9 @@ async function toggleMusic(){
   message.textContent="Şarkı duraklatıldı.";
  }
 }
+updateCounter();
+setInterval(updateCounter,1000);
+createStars();
 </script>
 </body>
 </html>
