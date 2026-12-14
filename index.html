@@ -60,7 +60,7 @@ section{padding:35px 18px;max-width:760px;margin:auto}
 }
 /* Fotoğraflar ekranda görünür oldukça sırayla animasyonla açılır */
 .card{transition:box-shadow .5s ease,transform .5s ease}
-.photo{display:block;width:100%;height:auto;min-height:220px;transition:transform 1.1s ease,filter 1.1s ease;filter:saturate(1.06);opacity:1}
+.photo{display:block;width:100%;height:auto;min-height:220px;transition:transform 1.1s ease,filter 1.1s ease;filter:saturate(1.06);opacity:0;transform:translateY(42px) scale(.92);filter:blur(6px) saturate(1.06)}
 .photo.photo-visible{animation:photoReveal .95s cubic-bezier(.2,.75,.25,1) both}
 .card:hover .photo{transform:scale(1.035);filter:saturate(1.18) brightness(1.05)}
 .card:hover{box-shadow:0 12px 35px #d84e7e33;transform:translateY(-3px)}
