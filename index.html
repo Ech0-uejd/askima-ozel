@@ -45,18 +45,17 @@ section{padding:35px 18px;max-width:760px;margin:auto}
  width:100%;height:260px;object-fit:cover;
  border-radius:13px;background:#321827;
 }
-/* Fotoğraf animasyonları giriş şifresi açıldıktan sonra başlar */
+/* Fotoğraflar ekranda görünür oldukça sırayla animasyonla açılır */
 .card{transition:box-shadow .5s ease,transform .5s ease}
-.photo{display:block;width:100%;transition:transform 1.1s ease,filter 1.1s ease;filter:saturate(1.06)}
-#site.photos-enter .photo{animation:photoReveal .9s cubic-bezier(.2,.75,.25,1) both;animation-delay:var(--delay,0ms)}
+.photo{display:block;width:100%;transition:transform 1.1s ease,filter 1.1s ease;filter:saturate(1.06);opacity:0}
+.photo.photo-visible{animation:photoReveal .95s cubic-bezier(.2,.75,.25,1) both}
 .card:hover .photo{transform:scale(1.035);filter:saturate(1.18) brightness(1.05)}
 .card:hover{box-shadow:0 12px 35px #d84e7e33;transform:translateY(-3px)}
 .music-card{position:relative;overflow:hidden}
 .music-card:before{content:"";position:absolute;inset:-60%;background:radial-gradient(circle,#ff82aa18 0%,transparent 55%);animation:softGlow 6s ease-in-out infinite alternate;pointer-events:none}
 .music-card>*{position:relative}
-@keyframes photoReveal{from{opacity:0;transform:translateY(38px) scale(.93);filter:blur(5px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes photoReveal{from{opacity:0;transform:translateY(42px) scale(.92);filter:blur(6px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
 @keyframes softGlow{from{transform:translate(-8%,-5%) scale(.9)}to{transform:translate(8%,5%) scale(1.15)}}
-@media(prefers-reduced-motion:reduce){.card,.photo,.music-card:before{animation:none!important;transition:none!important}}
 
 .caption{color:#ffc0d2}
 .heart{color:#ff729c}
@@ -210,10 +209,19 @@ function checkPassword(){
   const site=document.getElementById("site");
   site.style.display="block";
   const photos=site.querySelectorAll(".photo");
-  photos.forEach((photo,index)=>photo.style.setProperty("--delay",(index*180)+"ms"));
-  site.classList.remove("photos-enter");
-  void site.offsetWidth;
-  site.classList.add("photos-enter");
+  if("IntersectionObserver" in window){
+   const observer=new IntersectionObserver((entries)=>{
+    entries.forEach((entry)=>{
+     if(entry.isIntersecting){
+      entry.target.classList.add("photo-visible");
+      observer.unobserve(entry.target);
+     }
+    });
+   },{threshold:0.15});
+   photos.forEach((photo)=>observer.observe(photo));
+  }else{
+   photos.forEach((photo)=>photo.classList.add("photo-visible"));
+  }
  }else{
   document.getElementById("error").textContent="Şifre yanlış ❤️";
  }
