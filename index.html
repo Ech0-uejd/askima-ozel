@@ -1,343 +1,184 @@
 
-
 <!DOCTYPE html>
-
 <html lang="tr">
-
 <head>
-
 <meta charset="UTF-8">
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#160811">
 <title>Bizim Masalımız ❤️</title>
-
 <style>
-
 *{box-sizing:border-box}
-
 body{
-
- margin:0;background:#10080d;color:#fff0f3;
-
+ margin:0;background:#10070d;color:#fff0f4;
  font-family:Georgia,serif;text-align:center;
-
 }
-
 #login{
-
- position:fixed;inset:0;background:#10080d;
-
+ position:fixed;inset:0;z-index:5;
  display:flex;flex-direction:column;
-
  justify-content:center;align-items:center;
-
- padding:25px;z-index:10;
-
+ padding:25px;background:linear-gradient(145deg,#160811,#451027);
 }
-
-input{
-
- padding:14px;border-radius:25px;border:1px solid #a52a50;
-
- background:#24121c;color:white;text-align:center;
-
- font-size:18px;width:220px;
-
-}
-
-button{
-
- background:#941d45;color:white;border:0;
-
- padding:14px 25px;border-radius:30px;
-
- font-size:16px;margin:12px;cursor:pointer;
-
-}
-
-header{padding:75px 20px 55px;
-
- background:linear-gradient(#3a1025,#10080d)}
-
-h1{font-size:38px;color:#ffb6ca}
-
+h1{color:#ffb4ca;font-size:clamp(30px,8vw,48px)}
 h2{color:#ff9fba}
-
-section{padding:35px 18px;max-width:850px;margin:auto}
-
-.card{
-
- background:#21121b;border:1px solid #59243b;
-
- border-radius:18px;padding:15px;margin:18px 0;
-
-}
-
-.photo{
-
- width:100%;height:260px;object-fit:cover;
-
- border-radius:12px;background:#321827;
-
-}
-
-.caption{color:#ffc4d3;font-size:17px}
-
 p{line-height:1.8;font-size:17px}
-
-footer{padding:35px;color:#d88ba5}
-
+input{
+ width:230px;padding:15px;border-radius:30px;
+ border:1px solid #d45b83;background:#24121d;
+ color:white;text-align:center;font-size:18px;
+}
+button{
+ border:0;border-radius:30px;padding:14px 25px;
+ background:#a52550;color:white;font-size:16px;
+ margin:12px;cursor:pointer;
+}
+header{
+ padding:75px 20px;
+ background:linear-gradient(150deg,#55132f,#160811);
+}
+section{padding:35px 18px;max-width:760px;margin:auto}
+.card{
+ background:#21121b;border:1px solid #64243f;
+ border-radius:20px;padding:17px;margin:20px 0;
+ box-shadow:0 8px 25px #0005;
+}
+.photo{
+ width:100%;height:260px;object-fit:cover;
+ border-radius:13px;background:#321827;
+}
+.caption{color:#ffc0d2}
+.heart{color:#ff729c}
+footer{padding:45px 15px;color:#ffb4ca}
+#error{color:#ffb4ca}
 </style>
-
 </head>
-
 <body>
 
 <div id="login">
-
- <h1>❤️ Hoş Geldin Aşkım ❤️</h1>
-
- <p>Bu küçük dünyaya girmek için şifremizi yaz.</p>
-
+ <div style="font-size:55px">❤️</div>
+ <h1>Hoş Geldin Aşkım</h1>
+ <p>Bu küçük dünya sadece bizim hikâyemiz için...</p>
  <input id="password" type="password" placeholder="Şifremiz">
-
  <button onclick="checkPassword()">Masalımıza Gir ❤️</button>
-
  <p id="error"></p>
-
 </div>
 
-<div id="site" style="display:none">
-
+<main id="site" style="display:none">
 <header>
-
- <h1>Bizim Masalımız ❤️</h1>
-
- <p>İyi ki yollarımız kesişmiş...</p>
-
+ <div style="font-size:45px">❤️</div>
+ <h1>Bizim Masalımız</h1>
+ <p>İki kalp, bir hikâye...</p>
 </header>
 
 <section>
-
- <h2>Biricik Aşkıma ❤️</h2>
-
- <p>
-
- Bu sayfa sadece sana ait. İçinde birlikte biriktirdiğimiz
-
- güzel anılar, sevgim ve sana söylemek istediklerim var.
-
- Her baktığında seni ne kadar değerli bulduğumu hatırla.
-
- </p>
-
-</section>
-
-<section>
-
- <h2>Şarkımız 🎵</h2>
-
- <p>Bu şarkı bizim olsun...</p>
-
- <audio id="ourSong" loop preload="auto">
-
-  <source src="sarkimiz.mp3" type="audio/mpeg">
-
- </audio>
-
- <button onclick="toggleMusic()" id="musicBtn">
-
-  ❤️ Şarkımızı Başlat
-
- </button>
-
- <p id="musicMessage"></p>
-
-</section>
-
-<section>
-
- <h2>En Güzel Anılarımız 📸</h2>
-
- <p>Her fotoğrafımız ayrı bir hikâye...</p>
-
+ <h2>Biricik Aşkıma</h2>
  <div class="card">
-
-  <img class="photo" src="foto1.jpg" alt="Anımız 1">
-
-  <p class="caption">İlk güzel anımız ❤️</p>
-
- </div>
-
- <div class="card">
-
-  <img class="photo" src="foto2.jpg" alt="Anımız 2">
-
-  <p class="caption">Gülüşünü unutamadığım gün...</p>
-
- </div>
-
- <div class="card">
-
-  <img class="photo" src="foto3.jpg" alt="Anımız 3">
-
-  <p class="caption">Birlikte olduğumuz her an özel.</p>
-
- </div>
-
- <div class="card">
-
-  <img class="photo" src="foto4.jpg" alt="Anımız 4">
-
-  <p class="caption">Güzel hatıralarımızdan biri.</p>
-
- </div>
-
- <div class="card">
-
-  <img class="photo" src="foto5.jpg" alt="Anımız 5">
-
-  <p class="caption">Hep hatırlamak istediğim an.</p>
-
- </div>
-
- <div class="card">
-
-  <img class="photo" src="foto6.jpg" alt="Anımız 6">
-
-  <p class="caption">İyi ki birlikteyiz.</p>
-
- </div>
-
- <div class="card">
-
-  <img class="photo" src="foto7.jpg" alt="Anımız 7">
-
-  <p class="caption">Daha nice güzel anılara...</p>
-
- </div>
-
-</section>
-
-<section>
-
- <h2>Sana Bir Mektubum Var 💌</h2>
-
- <div class="card">
-
   <p>
-
-   Aşkım,<br><br>
-
    Hayatıma kattığın güzellikler için teşekkür ederim.
-
-   Seninle geçen güzel zamanları ve birlikte güldüğümüz
-
-   anları çok değerli buluyorum.<br><br>
-
-   Her yeni günümüzde daha güzel anılar biriktirmek
-
-   dileğiyle...<br><br>
-
-   İyi ki varsın. ❤️
-
+   Seninle geçirdiğim her güzel an benim için çok değerli.
+   Bu sayfa da bizim hikâyemizin küçük bir hatırası olsun.
+   <span class="heart">❤️</span>
   </p>
-
  </div>
+</section>
 
+<section>
+ <h2>Şarkımız 🎵</h2>
+ <div class="card">
+  <p>Dilerim Ki... Bizim şarkımız ❤️</p>
+  <audio id="ourSong" preload="auto" loop>
+   <source src="sarkimiz.mp3" type="audio/mpeg">
+  </audio>
+  <button id="musicBtn" onclick="toggleMusic()">
+   ▶ Şarkımızı Başlat
+  </button>
+  <p id="musicMessage"></p>
+ </div>
+</section>
+
+<section>
+ <h2>En Güzel Anılarımız 📸</h2>
+ <p>Her fotoğraf ayrı bir hatıra...</p>
+
+ <div class="card">
+  <img class="photo" src="foto1.jpg" alt="Anımız 1">
+  <p class="caption">İlk güzel anımız ❤️</p>
+ </div>
+ <div class="card">
+  <img class="photo" src="foto2.jpg" alt="Anımız 2">
+  <p class="caption">Gülüşünü unutamadığım gün...</p>
+ </div>
+ <div class="card">
+  <img class="photo" src="foto3.jpg" alt="Anımız 3">
+  <p class="caption">Birlikte olduğumuz her an özel.</p>
+ </div>
+ <div class="card">
+  <img class="photo" src="foto4.jpg" alt="Anımız 4">
+  <p class="caption">Güzel hatıralarımızdan biri.</p>
+ </div>
+ <div class="card">
+  <img class="photo" src="foto5.jpg" alt="Anımız 5">
+  <p class="caption">Hep hatırlamak istediğim an.</p>
+ </div>
+ <div class="card">
+  <img class="photo" src="foto6.jpg" alt="Anımız 6">
+  <p class="caption">İyi ki birlikteyiz.</p>
+ </div>
+ <div class="card">
+  <img class="photo" src="foto7.jpg" alt="Anımız 7">
+  <p class="caption">Daha nice güzel anılara...</p>
+ </div>
+</section>
+
+<section>
+ <h2>Sana Bir Mektubum Var 💌</h2>
+ <div class="card">
+  <p>
+   Aşkım,<br><br>
+   Seninle biriktirdiğimiz güzel anılar benim için çok değerli.
+   Birlikte güldüğümüz, konuştuğumuz ve güzel zamanlar
+   geçirdiğimiz her anı saklamak istiyorum.<br><br>
+   Dilerim önümüzde bizi daha nice güzel anılar bekler.
+   İyi ki varsın. ❤️
+  </p>
+ </div>
 </section>
 
 <footer>
-
- <h2>Seni Çok Seviyorum ❤️</h2>
-
- <p>Bizim hikâyemiz devam ediyor...</p>
-
+ <h2>Bizim Hikâyemiz Devam Ediyor ❤️</h2>
+ <p>Sevgiyle hazırlandı...</p>
 </footer>
-
-</div>
+</main>
 
 <script>
-
 function checkPassword(){
-
- const pass=document.getElementById("password").value;
-
- if(pass==="06062026"){
-
+ const password=document.getElementById("password").value;
+ if(password==="06062026"){
   document.getElementById("login").style.display="none";
-
   document.getElementById("site").style.display="block";
-
  }else{
-
   document.getElementById("error").textContent="Şifre yanlış ❤️";
-
  }
-
 }
 
 async function toggleMusic(){
-
  const song=document.getElementById("ourSong");
-
  const btn=document.getElementById("musicBtn");
-
- const msg=document.getElementById("musicMessage");
+ const message=document.getElementById("musicMessage");
 
  if(song.paused){
-
   try{
-
    await song.play();
-
-   btn.textContent="⏸ Şarkımızı Durdur";
-
-   msg.textContent="Şarkımız çalıyor ❤️";
-
-  }catch(e){
-
-   msg.textContent="Şarkı açılamadı. MP3 dosyasını kontrol et.";
-
+   btn.textContent="⏸ Şarkıyı Durdur";
+   message.textContent="Şarkımız çalıyor ❤️";
+  }catch(error){
+   message.textContent="Şarkı açılamadı. MP3 dosyasını kontrol et.";
   }
-
  }else{
-
   song.pause();
-
-  btn.textContent="❤️ Şarkımızı Başlat";
-
-  msg.textContent="Şarkı duraklatıldı.";
-
+  btn.textContent="▶ Şarkımızı Başlat";
+  message.textContent="Şarkı duraklatıldı.";
  }
-
 }
-
-document.querySelectorAll(".photo").forEach(img=>{
-
- img.onerror=function(){
-
-  this.style.display="none";
-
-  const placeholder=document.createElement("p");
-
-  placeholder.textContent="📷 Fotoğraf buraya eklenecek";
-
-  placeholder.style.padding="70px 10px";
-
-  placeholder.style.background="#321827";
-
-  placeholder.style.borderRadius="12px";
-
-  this.parentNode.insertBefore(placeholder,this.nextSibling);
-
- };
-
-});
-
 </script>
-
 </body>
-
 </html>
