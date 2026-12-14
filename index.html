@@ -355,7 +355,6 @@ function checkPassword(){
     });
    },{threshold:0.15});
    photos.forEach((photo)=>observer.observe(photo));
-   setTimeout(()=>photos.forEach((photo)=>photo.classList.add("photo-visible")),1200);
   }else{
    photos.forEach((photo)=>photo.classList.add("photo-visible"));
   }
