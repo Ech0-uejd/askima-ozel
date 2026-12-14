@@ -49,6 +49,40 @@ section{padding:35px 18px;max-width:760px;margin:auto}
 .heart{color:#ff729c}
 footer{padding:45px 15px;color:#ffb4ca}
 #error{color:#ffb4ca}
+
+/* Romantik müzik kartı */
+.music-card{
+ background:linear-gradient(145deg,#3c1027,#190b15);
+ border:1px solid #a9476b;
+ border-radius:25px;
+ padding:28px 18px;
+ margin:20px 0;
+ box-shadow:0 10px 35px #0008;
+}
+.music-heart{
+ font-size:48px;
+ margin:5px;
+}
+.music-title{
+ color:#ffd0df;
+ font-size:25px;
+ margin:12px 0 5px;
+}
+.music-subtitle{
+ color:#e9b3c5;
+ font-size:15px;
+}
+#musicBtn{
+ background:linear-gradient(135deg,#d84e7e,#8d204b);
+ color:white;
+ font-family:Georgia,serif;
+ font-size:18px;
+ padding:17px 30px;
+ border:1px solid #ff9fba;
+ box-shadow:0 5px 20px #d84e7e55;
+}
+#musicBtn:active{transform:scale(.97)}
+#musicMessage{color:#ffc0d2}
 </style>
 </head>
 <body>
@@ -83,15 +117,19 @@ footer{padding:45px 15px;color:#ffb4ca}
 
 <section>
  <h2>Şarkımız 🎵</h2>
- <div class="card">
-  <p>Dilerim Ki... Bizim şarkımız ❤️</p>
+ <div class="music-card">
+  <div class="music-heart">💗</div>
+  <div class="music-title">Dilerim Ki...</div>
+  <p class="music-subtitle">
+   Bu şarkı bize ait, bu hikâye ikimize... ❤️
+  </p>
   <audio id="ourSong" preload="auto" loop>
    <source src="sarkimiz.mp3" type="audio/mpeg">
   </audio>
   <button id="musicBtn" onclick="toggleMusic()">
-   ▶ Şarkımızı Başlat
+   ▶ Şarkımızı Dinle ❤️
   </button>
-  <p id="musicMessage"></p>
+  <p id="musicMessage">Bir dokunuşla bizim şarkımız başlasın...</p>
  </div>
 </section>
 
@@ -175,7 +213,7 @@ async function toggleMusic(){
   }
  }else{
   song.pause();
-  btn.textContent="▶ Şarkımızı Başlat";
+  btn.textContent="▶ Şarkımızı Dinle ❤️";
   message.textContent="Şarkı duraklatıldı.";
  }
 }
