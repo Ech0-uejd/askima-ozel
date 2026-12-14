@@ -9,9 +9,22 @@
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#10070d;color:#fff0f4;
+ margin:0;background:radial-gradient(ellipse at 50% 15%,#321020 0%,#10070d 58%,#0b0509 100%);color:#fff0f4;
  font-family:Georgia,serif;text-align:center;
 }
+#floating-hearts{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.floating-heart{position:absolute;bottom:-12vh;left:var(--left);font-size:var(--size);opacity:0;color:#ff75a5;text-shadow:0 0 12px #ff4f8b99;animation:heartFloat var(--duration) linear var(--delay) infinite}
+#site{position:relative;z-index:2}
+#login{z-index:5}
+@keyframes heartFloat{
+ 0%{transform:translate3d(0,0,0) rotate(-12deg) scale(.8);opacity:0}
+ 12%{opacity:var(--heart-opacity,.55)}
+ 50%{transform:translate3d(35px,-55vh,0) rotate(12deg) scale(1)}
+ 88%{opacity:var(--heart-opacity,.55)}
+ 100%{transform:translate3d(-25px,-115vh,0) rotate(-15deg) scale(.85);opacity:0}
+}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(circle at 15% 25%,#ff6b9b12 0 2px,transparent 3px),radial-gradient(circle at 82% 68%,#ff6b9b10 0 2px,transparent 3px);background-size:170px 190px,230px 250px;animation:ambientShimmer 9s ease-in-out infinite alternate}
+@keyframes ambientShimmer{from{opacity:.35}to{opacity:1}}
 #login{
  position:fixed;inset:0;z-index:5;
  display:flex;flex-direction:column;
@@ -56,6 +69,7 @@ section{padding:35px 18px;max-width:760px;margin:auto}
 .music-card>*{position:relative}
 @keyframes photoReveal{from{opacity:0;transform:translateY(42px) scale(.92);filter:blur(6px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
 @keyframes softGlow{from{transform:translate(-8%,-5%) scale(.9)}to{transform:translate(8%,5%) scale(1.15)}}
+@media(prefers-reduced-motion:reduce){.floating-heart,body:after{animation:none!important;display:none!important}}
 
 .caption{color:#ffc0d2}
 .heart{color:#ff729c}
@@ -98,7 +112,20 @@ footer{padding:45px 15px;color:#ffb4ca}
 </style>
 </head>
 <body>
-
+<div id="floating-hearts" aria-hidden="true">
+ <span class="floating-heart" style="--left:5%;--size:22px;--duration:17s;--delay:-4s;--heart-opacity:.45">♥</span>
+ <span class="floating-heart" style="--left:14%;--size:15px;--duration:21s;--delay:-13s;--heart-opacity:.38">♡</span>
+ <span class="floating-heart" style="--left:25%;--size:27px;--duration:19s;--delay:-8s;--heart-opacity:.52">♥</span>
+ <span class="floating-heart" style="--left:37%;--size:17px;--duration:23s;--delay:-17s;--heart-opacity:.4">♥</span>
+ <span class="floating-heart" style="--left:48%;--size:24px;--duration:18s;--delay:-2s;--heart-opacity:.48">♡</span>
+ <span class="floating-heart" style="--left:59%;--size:16px;--duration:22s;--delay:-11s;--heart-opacity:.42">♥</span>
+ <span class="floating-heart" style="--left:70%;--size:29px;--duration:20s;--delay:-15s;--heart-opacity:.5">♥</span>
+ <span class="floating-heart" style="--left:82%;--size:18px;--duration:24s;--delay:-6s;--heart-opacity:.4">♡</span>
+ <span class="floating-heart" style="--left:92%;--size:25px;--duration:19s;--delay:-10s;--heart-opacity:.46">♥</span>
+ <span class="floating-heart" style="--left:32%;--size:13px;--duration:25s;--delay:-20s;--heart-opacity:.35">♡</span>
+ <span class="floating-heart" style="--left:76%;--size:14px;--duration:22s;--delay:-3s;--heart-opacity:.38">♥</span>
+ <span class="floating-heart" style="--left:3%;--size:17px;--duration:23s;--delay:-18s;--heart-opacity:.4">♥</span>
+</div>
 <div id="login">
  <div style="font-size:55px">❤️</div>
  <h1>Hoş Geldin Aşkım</h1>
