@@ -58,7 +58,6 @@ section{padding:35px 18px;max-width:760px;margin:auto}
  width:100%;height:260px;object-fit:cover;
  border-radius:13px;background:#321827;
 }
-/* Fotoğraflar ekranda görünür oldukça sırayla animasyonla açılır */
 .card{transition:box-shadow .5s ease,transform .5s ease}
 .photo{display:block;width:100%;height:auto;min-height:220px;transition:transform 1.1s ease,filter 1.1s ease;filter:saturate(1.06);opacity:0;transform:translateY(42px) scale(.92);filter:blur(6px) saturate(1.06)}
 .photo.photo-visible{animation:photoReveal .95s cubic-bezier(.2,.75,.25,1) both}
@@ -70,13 +69,10 @@ section{padding:35px 18px;max-width:760px;margin:auto}
 @keyframes photoReveal{from{opacity:0;transform:translateY(42px) scale(.92);filter:blur(6px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
 @keyframes softGlow{from{transform:translate(-8%,-5%) scale(.9)}to{transform:translate(8%,5%) scale(1.15)}}
 @media(prefers-reduced-motion:reduce){.floating-heart,body:after{animation:none!important;display:none!important}}
-
 .caption{color:#ffc0d2}
 .heart{color:#ff729c}
 footer{padding:45px 15px;color:#ffb4ca}
 #error{color:#ffb4ca}
-
-/* Romantik müzik kartı */
 .music-card{
  background:linear-gradient(145deg,#3c1027,#190b15);
  border:1px solid #a9476b;
@@ -85,32 +81,17 @@ footer{padding:45px 15px;color:#ffb4ca}
  margin:20px 0;
  box-shadow:0 10px 35px #0008;
 }
-.music-heart{
- font-size:48px;
- margin:5px;
-}
-.music-title{
- color:#ffd0df;
- font-size:25px;
- margin:12px 0 5px;
-}
-.music-subtitle{
- color:#e9b3c5;
- font-size:15px;
-}
+.music-heart{font-size:48px;margin:5px}
+.music-title{color:#ffd0df;font-size:25px;margin:12px 0 5px}
+.music-subtitle{color:#e9b3c5;font-size:15px}
 #musicBtn{
  background:linear-gradient(135deg,#d84e7e,#8d204b);
- color:white;
- font-family:Georgia,serif;
- font-size:18px;
- padding:17px 30px;
- border:1px solid #ff9fba;
+ color:white;font-family:Georgia,serif;font-size:18px;
+ padding:17px 30px;border:1px solid #ff9fba;
  box-shadow:0 5px 20px #d84e7e55;
 }
 #musicBtn:active{transform:scale(.97)}
 #musicMessage{color:#ffc0d2}
-
-/* Yeni romantik sürprizler */
 #starfield{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
 .star{position:absolute;width:2px;height:2px;border-radius:50%;background:#ffe6f0;box-shadow:0 0 9px #ff9fc2;animation:twinkle var(--twinkle) ease-in-out infinite alternate}
 @keyframes twinkle{from{opacity:.15;transform:scale(.7)}to{opacity:.95;transform:scale(1.5)}}
@@ -132,7 +113,6 @@ footer{padding:45px 15px;color:#ffb4ca}
 #giftReveal.open{display:block}
 #giftReveal img{display:block;width:100%;height:auto;max-width:100%;min-height:220px;object-fit:contain;border-radius:14px;opacity:1}
 @media(max-width:420px){.counter-grid{gap:5px}.counter-unit{padding:12px 2px}.counter-label{font-size:10px}}
-
 </style>
 </head>
 <body>
@@ -151,6 +131,7 @@ footer{padding:45px 15px;color:#ffb4ca}
  <span class="floating-heart" style="--left:76%;--size:14px;--duration:22s;--delay:-3s;--heart-opacity:.38">♥</span>
  <span class="floating-heart" style="--left:3%;--size:17px;--duration:23s;--delay:-18s;--heart-opacity:.4">♥</span>
 </div>
+
 <div id="login">
  <div style="font-size:55px">❤️</div>
  <h1>Hoş Geldin Aşkım</h1>
@@ -172,15 +153,11 @@ footer{padding:45px 15px;color:#ffb4ca}
  <div class="music-card">
   <div class="music-heart">💗</div>
   <div class="music-title">Dilerim Ki...</div>
-  <p class="music-subtitle">
-   Bu şarkı bize ait, bu hikâye ikimize... ❤️
-  </p>
+  <p class="music-subtitle">Bu şarkı bize ait, bu hikâye ikimize... ❤️</p>
   <audio id="ourSong" preload="auto" loop>
    <source src="sarkimiz.mp3" type="audio/mpeg">
   </audio>
-  <button id="musicBtn" onclick="toggleMusic()">
-   ▶ Şarkımızı Dinle ❤️
-  </button>
+  <button id="musicBtn" onclick="toggleMusic()">▶ Şarkımızı Dinle ❤️</button>
   <p id="musicMessage">Bir dokunuşla bizim şarkımız başlasın...</p>
  </div>
 </section>
@@ -202,8 +179,7 @@ footer{padding:45px 15px;color:#ffb4ca}
 <section>
  <h2>Biricik Aşkıma</h2>
  <div class="card">
-  <p>
-   Hayatıma kattığın güzellikler için teşekkür ederim.
+  <p>Hayatıma kattığın güzellikler için teşekkür ederim.
    Seninle geçirdiğim her güzel an benim için çok değerli.
    Bu sayfa da bizim hikâyemizin küçük bir hatırası olsun.
    <span class="heart">❤️</span>
@@ -211,12 +187,9 @@ footer{padding:45px 15px;color:#ffb4ca}
  </div>
 </section>
 
-
-
 <section>
  <h2>En Güzel Anılarımız 📸</h2>
  <p>Her fotoğraf ayrı bir hatıra...</p>
-
  <div class="card">
   <img class="photo" src="https://raw.githubusercontent.com/Ech0-uejd/askima-ozel/main/ani-1.jpg" alt="Anımız 1">
   <p class="caption">İlk güzel anımız ❤️</p>
@@ -295,7 +268,6 @@ footer{padding:45px 15px;color:#ffb4ca}
 </main>
 
 <script>
-
 function updateCounter(){
  const start=new Date(2026,5,6,0,0,0);
  const diff=Math.max(0,Date.now()-start.getTime());
@@ -305,11 +277,13 @@ function updateCounter(){
  document.getElementById("minutes").textContent=Math.floor((totalSeconds%3600)/60);
  document.getElementById("seconds").textContent=totalSeconds%60;
 }
+
 function openLetter(){
  const letter=document.getElementById("loveLetter");
  letter.classList.toggle("open");
  document.getElementById("envelope").setAttribute("aria-expanded",letter.classList.contains("open")?"true":"false");
 }
+
 const heartMessages=[
  "Seninle geçen her saniye benim için çok kıymetli. ❤️",
  "İlk buluşmamız 06.06.2026, güzel hikâyemizin başlangıcı. 💗",
@@ -318,13 +292,16 @@ const heartMessages=[
  "Kalbimdeki en güzel yer hep senin. ❤️"
 ];
 let heartMessageIndex=0;
+
 function touchHeart(){
  document.getElementById("heartMessage").textContent=heartMessages[heartMessageIndex%heartMessages.length];
  heartMessageIndex++;
 }
+
 function openGift(){
  document.getElementById("giftReveal").classList.toggle("open");
 }
+
 function createStars(){
  const field=document.getElementById("starfield");
  for(let i=0;i<48;i++){
@@ -340,11 +317,28 @@ function createStars(){
 
 function checkPassword(){
  const password=document.getElementById("password").value;
+
  if(password==="06062026"){
   document.getElementById("login").style.display="none";
+
   const site=document.getElementById("site");
   site.style.display="block";
+
+  // Şifre doğru girildiğinde şarkıyı otomatik başlat.
+  const song=document.getElementById("ourSong");
+  const musicBtn=document.getElementById("musicBtn");
+  const musicMessage=document.getElementById("musicMessage");
+
+  song.play().then(()=>{
+   musicBtn.textContent="⏸ Şarkıyı Durdur";
+   musicMessage.textContent="Şarkımız çalıyor ❤️";
+  }).catch(()=>{
+   musicBtn.textContent="▶ Şarkımızı Dinle ❤️";
+   musicMessage.textContent="Şarkıyı başlatmak için butona dokun aşkım ❤️";
+  });
+
   const photos=site.querySelectorAll(".photo");
+
   if("IntersectionObserver" in window){
    const observer=new IntersectionObserver((entries)=>{
     entries.forEach((entry)=>{
@@ -354,15 +348,16 @@ function checkPassword(){
      }
     });
    },{threshold:0.15});
+
    photos.forEach((photo)=>observer.observe(photo));
   }else{
    photos.forEach((photo)=>photo.classList.add("photo-visible"));
   }
+
  }else{
   document.getElementById("error").textContent="Şifre yanlış ❤️";
  }
 }
-
 
 async function toggleMusic(){
  const song=document.getElementById("ourSong");
@@ -383,6 +378,7 @@ async function toggleMusic(){
   message.textContent="Şarkı duraklatıldı.";
  }
 }
+
 updateCounter();
 setInterval(updateCounter,1000);
 createStars();
